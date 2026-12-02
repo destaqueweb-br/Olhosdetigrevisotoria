@@ -134,30 +134,44 @@
   }
 
   /* ---- FORMULÁRIO DE CONTATO (envio direto via WhatsApp) ---- */
-  const contactForm = document.getElementById('contactForm');
+  const contactForm = document.getElementById('form-contato') || document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const nomeInput = document.getElementById('nome');
+      const nomeInput = document.getElementById('campo-nome') || document.getElementById('nome');
       const telefoneInput = document.getElementById('telefone');
-      const servicoSelect = document.getElementById('servico');
-      const mensagemInput = document.getElementById('mensagem');
+      const servicoSelect = document.getElementById('campo-servico') || document.getElementById('servico');
+      const mensagemInput = document.getElementById('campo-mensagem') || document.getElementById('mensagem');
 
       const nome = nomeInput ? nomeInput.value.trim() : '';
       const telefone = telefoneInput ? telefoneInput.value.trim() : '';
-      const servico = servicoSelect ? servicoSelect.value : 'Vistoria Veicular';
+      const servico = servicoSelect ? servicoSelect.value.trim() : '';
       const mensagem = mensagemInput ? mensagemInput.value.trim() : '';
 
-      let texto = `Olá! Me chamo *${nome}* e gostaria de agendar/tirar dúvidas sobre *${servico}*.`;
+      if (!nome) {
+        alert('Por favor, informe o seu nome antes de enviar.');
+        if (nomeInput) nomeInput.focus();
+        return;
+      }
+      if (!servico) {
+        alert('Por favor, selecione o serviço desejado antes de enviar.');
+        if (servicoSelect) servicoSelect.focus();
+        return;
+      }
+
+      let texto = `Olá! Meu nome é ${nome}. Tenho interesse no serviço de ${servico}. Gostaria de receber mais informações e atendimento.`;
       if (telefone) {
-        texto += `\nMeu telefone de contato: ${telefone}.`;
+        texto += `\nTelefone para contato: ${telefone}.`;
       }
       if (mensagem) {
-        texto += `\nDetalhes adicionais: ${mensagem}`;
+        texto += `\nObservações: ${mensagem}`;
       }
 
       const urlWhatsApp = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
-      window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+      const win = window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = urlWhatsApp;
+      }
     });
   }
 

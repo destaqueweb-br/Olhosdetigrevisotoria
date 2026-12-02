@@ -413,6 +413,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-size: clamp(1.6rem, 4vw, 2.5rem);
   font-weight: 800;
   margin-bottom: 12px;
+  color: var(--cor-secundaria);
+  background: transparent;
+}
+.hero-page .breadcrumb {
+  background: transparent;
+  border-bottom: none;
+  padding: 0 0 12px 0;
 }
 .hero-page__sub {
   font-size: 1.05rem;
