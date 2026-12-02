@@ -410,11 +410,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-top: 70px;
 }
 .hero-page__title {
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
   font-weight: 800;
-  margin-bottom: 12px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  word-break: break-word;
   color: var(--cor-secundaria);
   background: transparent;
+  -webkit-text-stroke: 0.5px rgba(0,0,0,0.25);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
 }
 .hero-page .breadcrumb {
   background: transparent;
@@ -1427,6 +1431,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   padding: 24px;
   margin-bottom: 20px;
   border: 1px solid var(--cor-borda);
+}
+.service-sidebar__card.sidebar-card--red {
+  background: var(--cor-primaria);
+  color: #fff;
+  border-color: var(--cor-primaria);
+}
+.service-sidebar__card.sidebar-card--red h3,
+.service-sidebar__card.sidebar-card--red p {
+  color: #fff;
 }
 .service-sidebar__card h3 {
   font-size: 1rem;
